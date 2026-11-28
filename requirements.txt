@@ -1,0 +1,30 @@
+# EYORA — Eye-Oriented Responsive Access
+# Phase 1 runtime dependencies
+#
+# Tested on:
+#   Python               3.14.4
+#   Ubuntu Linux         (glibc 2.43, x86-64)
+#
+# Install into a virtual environment:
+#   python3 -m venv .venv --without-pip
+#   curl -sS https://bootstrap.pypa.io/get-pip.py | .venv/bin/python3
+#   .venv/bin/pip install -r requirements.txt
+#
+# IMPORTANT: do NOT install opencv-python alongside opencv-contrib-python.
+# They ship the same cv2 namespace and conflict.  opencv-contrib-python is
+# a strict superset and is required by mediapipe >= 1.0.
+
+# Numerical computing — arrays, math, image data
+numpy==2.5.5
+
+# Computer vision: webcam capture, image processing, overlay drawing
+# (superset of opencv-python; required by mediapipe 1.x)
+opencv-contrib-python==5.1.0.95
+
+# Face landmark detection + iris tracking (MediaPipe Tasks API)
+mediapipe==1.2.3
+
+# --- Future phases (not yet installed) ---
+# PySide6>=6.7              # Phase 5: GUI control panel
+# pyautogui>=0.9.54         # Phase 3: cursor control (or pynput)
+# pynput>=1.7               # Phase 3: mouse/keyboard control alternative

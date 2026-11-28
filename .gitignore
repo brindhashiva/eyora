@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# User settings (personal preferences, not project config)
+~/.config/eyora/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Kiro workspace tooling (local dev tooling; not project source)
+.kiro/
+
+# Build artefacts
+*.spec
+dist/
+*.exe
+
+# Environment files (never commit secrets)
+.env
+.env.*
+*.secret
+
+# Large model binary files (download via scripts/download_models.py)
+assets/models/*.task
+assets/models/*.tflite
