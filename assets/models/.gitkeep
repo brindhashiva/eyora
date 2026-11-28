@@ -1,0 +1,3 @@
+# This file ensures the assets/models/ directory is tracked by Git.
+# The model binary (face_landmarker.task) is excluded via .gitignore.
+# Download it with:  python scripts/download_models.py
