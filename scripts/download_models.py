@@ -11,7 +11,6 @@ Re-running is safe — existing files are skipped unless --force is passed.
 """
 
 import argparse
-import hashlib
 import sys
 import urllib.request
 from pathlib import Path

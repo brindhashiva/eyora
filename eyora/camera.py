@@ -163,7 +163,7 @@ class Camera:
         Useful for letting the user choose their webcam when multiple
         devices are present.  OpenCV probe warnings are suppressed.
         """
-        import os, sys
+        import os
 
         available: list[int] = []
         # Suppress noisy OpenCV V4L2/FFMPEG probe warnings to stderr
