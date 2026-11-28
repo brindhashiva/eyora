@@ -24,7 +24,9 @@ opencv-contrib-python==5.1.0.95
 # Face landmark detection + iris tracking (MediaPipe Tasks API)
 mediapipe==1.2.3
 
+# Cursor control via X11 (Linux — XWayland compatible)
+# python3-Xlib is bundled with pyautogui but can be installed standalone
+pyautogui==0.9.54
+
 # --- Future phases (not yet installed) ---
 # PySide6>=6.7              # Phase 5: GUI control panel
-# pyautogui>=0.9.54         # Phase 3: cursor control (or pynput)
-# pynput>=1.7               # Phase 3: mouse/keyboard control alternative
