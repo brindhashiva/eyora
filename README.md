@@ -7,7 +7,7 @@ physical disabilities or limited hand mobility.
 
 ---
 
-## Project Status — Phase 1 (Foundation)
+## Project Status — Phase 2 (Gaze Tracking + Cursor Control)
 
 | Capability | Status |
 |---|---|
@@ -17,10 +17,17 @@ physical disabilities or limited hand mobility.
 | Real-time preview with FPS + status overlay | ✅ Working |
 | Graceful error handling (no camera, face lost) | ✅ Working |
 | Settings persistence (JSON) | ✅ Working |
-| Test suite (65 tests) | ✅ Passing |
-| Eye-gaze → cursor mapping | ⏳ Phase 2 |
-| Blink-based clicking | ⏳ Phase 3 |
-| Calibration wizard | ⏳ Phase 4 |
+| Test suite (151 tests) | ✅ Passing |
+| **Gaze vector estimation from iris landmarks** | ✅ **Phase 2** |
+| **One Euro Filter cursor smoothing** | ✅ **Phase 2** |
+| **Gaze → screen coordinate mapping (affine)** | ✅ **Phase 2** |
+| **5-point calibration system** | ✅ **Phase 2** |
+| **Live cursor movement (Xlib / XWayland)** | ✅ **Phase 2** |
+| **Blink-based left click (EAR + blendshape)** | ✅ **Phase 2** |
+| **Long-blink tracking toggle** | ✅ **Phase 2** |
+| **Failsafe corner escape** | ✅ **Phase 2** |
+| Double-click, dwell-click, drag-and-drop | ⏳ Phase 3 |
+| Scroll control via eye gestures | ⏳ Phase 3 |
 | PySide6 control panel UI | ⏳ Phase 5 |
 
 ---
@@ -115,7 +122,10 @@ python run.py --verbose
 |---|---|
 | `q` | Quit |
 | `ESC` | Quit |
+| `t` | Toggle eye tracking on/off |
+| `c` | Run quick 1-point gaze calibration (2 seconds) |
 | Window × button | Quit |
+| Move to top-left corner | Failsafe — auto-pauses tracking |
 
 ---
 
@@ -126,21 +136,33 @@ eyora/
 ├── eyora/                      # Main Python package
 │   ├── __init__.py             # Package version and metadata
 │   ├── __main__.py             # python -m eyora entry point
-│   ├── app.py                  # Preview application (Phase 1 runner)
+│   ├── app.py                  # Main application (Phase 2: full pipeline)
 │   ├── camera.py               # Webcam capture module
 │   ├── config.py               # Settings with JSON persistence
 │   ├── detection.py            # MediaPipe face + iris landmark detection
-│   ├── tracking/               # Phase 2: gaze estimation
-│   ├── control/                # Phase 3: cursor, click, scroll
+│   ├── tracking/
+│   │   ├── gaze.py             # Gaze vector estimation from iris landmarks
+│   │   ├── smoothing.py        # EMA and One Euro Filter cursor smoothing
+│   │   ├── blink.py            # Dual-channel blink detection state machine
+│   │   └── calibration.py      # 5-point calibration + screen mapping
+│   ├── control/
+│   │   └── mouse.py            # Xlib cursor movement and click control
 │   └── ui/                     # Phase 5: PySide6 control panel
 ├── tests/
 │   ├── test_app.py             # FPSMeter unit tests
 │   ├── test_camera.py          # Camera offline + live tests
 │   ├── test_config.py          # Settings unit tests
-│   └── test_detection.py       # Detection + drawing helper tests
+│   ├── test_detection.py       # Detection + drawing helper tests
+│   ├── test_gaze.py            # GazeEstimator tests
+│   ├── test_smoothing.py       # EMA and OneEuroFilter tests
+│   ├── test_blink.py           # BlinkDetector state machine tests
+│   ├── test_calibration.py     # GazeScreenMapper + CalibrationSession
+│   └── test_mouse.py           # MouseController offline + live tests
 ├── assets/
 │   └── models/
 │       └── face_landmarker.task   # MediaPipe model (not in git)
+├── scripts/
+│   └── download_models.py      # One-shot model download utility
 ├── run.py                      # Top-level launcher
 ├── requirements.txt            # Pinned runtime dependencies
 └── .gitignore
@@ -289,9 +311,9 @@ the detector output and the display loop.
 | Webcam capture | OpenCV (opencv-contrib-python) | 5.1.0 |
 | Face/iris landmarks | MediaPipe FaceLandmarker | 1.2.3 |
 | Numerical computing | NumPy | 2.5.5 |
+| Cursor control (Linux) | python3-Xlib (via pyautogui) | 0.15 |
 | Testing | pytest | latest |
 | GUI (Phase 5) | PySide6 | planned |
-| Cursor control (Phase 3) | pynput / pyautogui | planned |
 
 ---
 
@@ -300,9 +322,9 @@ the detector output and the display loop.
 | Phase | Focus | Status |
 |---|---|---|
 | 1 | Foundation: camera, detection, preview | ✅ Complete |
-| 2 | Gaze estimation → cursor mapping + smoothing | ⏳ Next |
-| 3 | Blink click, dwell click, drag, scroll | ⏳ Planned |
-| 4 | Calibration wizard, sensitivity tuning | ⏳ Planned |
+| 2 | Gaze estimation, cursor mapping, smoothing, blink click | ✅ Complete |
+| 3 | Dwell click, double-click, drag-and-drop, scroll | ⏳ Next |
+| 4 | Full 5-point calibration wizard, sensitivity tuning | ⏳ Planned |
 | 5 | PySide6 control panel UI | ⏳ Planned |
 | 6 | Polish, packaging, documentation | ⏳ Planned |
 
