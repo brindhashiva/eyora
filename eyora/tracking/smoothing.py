@@ -85,9 +85,9 @@ class _LowPassFilter:
     def filter(self, x: float, alpha: Optional[float] = None) -> float:
         a = alpha if alpha is not None else self._alpha
         if self._value is None:
-            self._value = x
-            return x
-        self._value = a * x + (1.0 - a) * self._value
+            self._value = float(x)
+            return float(x)
+        self._value = a * float(x) + (1.0 - a) * self._value
         return self._value
 
     @property
@@ -128,7 +128,7 @@ class _OneEuroChannel:
             self._last_time = now
             self._x_lp.filter(x)
             self._dx_lp.filter(0.0)
-            return x
+            return float(x)
 
         dt = max(now - self._last_time, 1e-6)
         self._last_time = now
